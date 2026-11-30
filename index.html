@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Complete Full-Stack Task Manager</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <div class="max-w-3xl mx-auto px-4 py-10">
+    <header class="mb-6 flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold text-slate-900">TaskFlow</h1>
+        <p class="text-sm text-slate-500">Full-Stack Task & Workflow Manager</p>
+      </div>
+      <span id="statusBadge" class="text-xs font-medium px-3 py-1 rounded-full bg-green-100 text-green-700">
+        Live Mode
+      </span>
+    </header>
+
+    <!-- Summary Counters -->
+    <div class="grid grid-cols-3 gap-3 mb-6">
+      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+        <p class="text-xs text-slate-500">Total Tasks</p>
+        <p id="totalCount" class="text-2xl font-bold text-slate-900">0</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+        <p class="text-xs text-slate-500">Pending</p>
+        <p id="pendingCount" class="text-2xl font-bold text-amber-600">0</p>
+      </div>
+      <div class="bg-white p-4 rounded-xl border border-slate-200 text-center">
+        <p class="text-xs text-slate-500">Completed</p>
+        <p id="completedCount" class="text-2xl font-bold text-green-600">0</p>
+      </div>
+    </div>
+
+    <!-- Add Task Form -->
+    <form id="taskForm" class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 mb-6 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input id="titleInput" type="text" required minlength="3" placeholder="Task title (min 3 chars)..."
+          class="md:col-span-2 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <select id="priorityInput"
+          class="px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+          <option value="low">Low Priority</option>
+          <option value="medium" selected>Medium Priority</option>
+          <option value="high">High Priority</option>
+        </select>
+      </div>
+      <div class="flex gap-3">
+        <input id="descInput" type="text" placeholder="Short description (optional)..."
+          class="flex-1 px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <button id="submitBtn" type="submit"
+          class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-lg transition">
+          Add Task
+        </button>
+      </div>
+    </form>
+
+    <!-- Task List -->
+    <div id="taskList" class="space-y-3"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
